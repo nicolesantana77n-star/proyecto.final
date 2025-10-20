@@ -1,0 +1,237 @@
+body {
+    padding: 0;
+    margin: 0;
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: light dark;
+    color: rgba(255, 255, 255, 0.87);
+
+    background-color: hsla(0, 0%, 0%, 1);
+    background: linear-gradient(90deg, hsla(0, 0%, 0%, 1) 0%, hsla(11, 80%, 57%, 1) 100%);
+    background: -moz-linear-gradient(90deg, hsla(0, 0%, 0%, 1) 0%, hsla(11, 80%, 57%, 1) 100%);
+    background: -webkit-linear-gradient(90deg, hsla(0, 0%, 0%, 1) 0%, hsla(11, 80%, 57%, 1) 100%);
+    background-repeat: no-repeat;
+    filter: progid: DXImageTransform.Microsoft.gradient( endColorstr="#010101", startColorstr="#E95D3C", GradientType=1 );;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    height: 100%;
+    font-family: Poppins;
+    overflow: hidden;
+}
+.primer-con {
+  display: flex;
+  text-align: center;
+   justify-content: center; 
+  align-items: center;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #000, #ff7b00);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(255, 200, 0, 0.5);
+}
+.primer{
+  font-family: "Rubik Doodle Shadow", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 40px;
+  background-color: black;
+  padding: 10px;
+  border-radius: 30px;
+  margin: 10px;
+  
+}
+.primer-con::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.primer {
+  position: relative;
+  z-index: 1;
+  font-family: "Bungee Spice", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  background: linear-gradient(
+    90deg,
+    #ff9900,
+    #d6780d,
+    #ff9900
+  );
+  background-size: 100% auto;
+  background-clip: text;
+-webkit-background-clip: text;
+  color: transparent;
+  animation: textShine 2.5s linear infinite;
+  text-shadow: 0 0 10px rgba(255, 200, 0, 0.8);
+}
+
+@keyframes textShine {
+  to {
+    background-position: 200% center;
+  }
+
+}
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+.section1 {
+    height: 50%;
+    width: 100%;
+}
+
+
+a > button {
+   all: unset;
+   cursor: pointer;
+}
+header button:hover {
+     background: #14ff72cb;
+    color: black;
+}
+
+header a:hover{
+    background: #14ff72cb;
+}
+#icon {
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+  border-radius: 20em;
+  animation: icon 3s linear infinite;
+  
+}
+.icon-contenedor {
+display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.letra {
+  font-family: "Luckiest Guy", cursive;
+  font-weight: 40;
+  font-style: normal;
+   background: linear-gradient(to bottom, red, orange);
+ 
+  -webkit-text-fill-color: transparent;
+  display: block;
+  background-clip: text; 
+  -webkit-background-clip: text;
+  font-size: 40px;
+  text-align: center;
+  -webkit-text-stroke: 2px white;
+}
+@keyframes icon {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#icon:hover {
+   filter: drop-shadow(0 0 2em #ffec97);
+   
+}
+
+.gallery-container {
+  position: relative;
+  width: 90%;
+  margin: 2rem auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-slider {
+  display: flex;
+  gap: 10px;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.image-slider img {
+  width: 250px;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+
+.gallery-container {
+  position: relative;
+  width: 90%;
+  margin: 2rem auto;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; 
+}
+
+.image-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.image-slider img {
+  position: absolute;
+  width: 250px;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+.image-slider .pos0 {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 3;
+}
+
+.image-slider .pos1 {
+  opacity: 0.7;
+  transform: translate(50%, -50%) scale(0.8);
+  z-index: 2;
+}
+
+.image-slider .pos2 {
+  opacity: 0.7;
+  transform: translate(-150%, -50%) scale(0.8);
+  z-index: 2;
+}
+
